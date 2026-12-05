@@ -98,7 +98,7 @@ public class UpdaterController {
             try {
                 Utils.cleanupDownloadsDir(context, userPreferencesRepository);
                 for (Update update : mUpdatesLocalDataSource.getUpdates()) {
-                    addUpdate(update, false);
+                    addUpdate(update, update.isAvailableOnline());
                 }
             } finally {
                 mInitializedLatch.countDown();
@@ -412,7 +412,7 @@ public class UpdaterController {
             if (entry != null) {
                 synchronized (entry) {
                     entry.mUpdate = entry.mUpdate.toBuilder()
-                            .setAvailableOnline(availableOnline && entry.mUpdate.isAvailableOnline())
+                            .setAvailableOnline(availableOnline)
                             .setDownloadUrl(updateInfo.getDownloadUrl())
                             .setOsPatchLevel(updateInfo.getOsPatchLevel())
                             .setOsSdkLevel(updateInfo.getOsSdkLevel())

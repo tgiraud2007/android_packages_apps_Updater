@@ -60,7 +60,7 @@ class UpdatesRepository(
      * @throws IOException on network or HTTP errors.
      * @throws SerializationException if the response cannot be parsed.
      */
-    suspend fun fetchUpdates(): Long? = syncMutex.withLock {
+    suspend fun fetchUpdates(notify: Boolean = true): Long? = syncMutex.withLock {
         if (!networkMonitor.currentNetworkState.isOnline) return@withLock null
 
         val inconclusiveIds = mutableSetOf<String>()
@@ -87,7 +87,7 @@ class UpdatesRepository(
             localDataSource.getUpdates()
         }.associateBy { it.downloadId }
 
-        if (localUpdates.isNotEmpty() && networkUpdates.any { it.downloadId !in localUpdates }) {
+        if (notify && networkUpdates.any { it.downloadId !in localUpdates }) {
             notificationHelper.showNewUpdatesNotification()
         }
 
