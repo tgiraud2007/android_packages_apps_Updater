@@ -359,7 +359,7 @@ public class UpdaterController {
             if (entry != null) {
                 synchronized (entry) {
                     entry.mUpdate = entry.mUpdate.toBuilder()
-                            .setAvailableOnline(availableOnline && entry.mUpdate.isAvailableOnline())
+                            .setAvailableOnline(availableOnline)
                             .setDownloadUrl(updateInfo.getDownloadUrl())
                             .setOsPatchLevel(updateInfo.getOsPatchLevel())
                             .setOsSdkLevel(updateInfo.getOsSdkLevel())

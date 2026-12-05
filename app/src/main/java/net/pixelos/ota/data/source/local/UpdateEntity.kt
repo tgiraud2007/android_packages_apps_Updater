@@ -94,6 +94,7 @@ fun Update.toEntity() = UpdateEntity(
 )
 
 fun UpdateEntity.toUpdate() = Update(
+    isAvailableOnline = downloadId != Update.LOCAL_ID && !downloadUrl.isNullOrBlank(),
     downloadId = downloadId,
     status = UpdateStatus.fromPersistentStatus(status),
     file = path?.let { File(it) },
