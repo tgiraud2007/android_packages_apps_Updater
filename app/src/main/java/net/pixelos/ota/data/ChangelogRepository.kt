@@ -59,11 +59,11 @@ class ChangelogRepository(private val context: Context) {
             if (contentLength > MAX_RESPONSE_BYTES) {
                 throw IOException("Changelog is too large: $contentLength bytes")
             }
-            val bytes = body.source().readByteArray(MAX_RESPONSE_BYTES + 1)
-            if (bytes.size > MAX_RESPONSE_BYTES) {
+            val source = body.source()
+            if (source.request(MAX_RESPONSE_BYTES + 1)) {
                 throw IOException("Changelog exceeds $MAX_RESPONSE_BYTES bytes")
             }
-            bytes.decodeToString().trim()
+            source.readUtf8().trim()
         }
 
         cachedKey = key
